@@ -1,0 +1,92 @@
+name: windows-test
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: ${{ matrix.shell }}
+    runs-on: windows-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shell: [powershell, pwsh]
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    env:
+      CI_OUT: ${{ github.workspace }}\ci-out
+      PESTER_VERSION: 5.9.1
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Show PowerShell version
+        run: |
+          $PSVersionTable | Format-List | Out-String | Write-Host
+          if ('${{ matrix.shell }}' -eq 'powershell' -and $PSVersionTable.PSVersion.Major -ne 5) {
+            Write-Host 'FAIL: matrix shell powershell is not Windows PowerShell 5.x'
+            exit 1
+          }
+          New-Item -ItemType Directory -Path $env:CI_OUT -Force | Out-Null
+          $PSVersionTable | Out-String | Set-Content -LiteralPath (Join-Path $env:CI_OUT 'psversion.txt')
+
+      - name: Install Pester 5.9.1
+        run: |
+          [Net.ServicePointManager]::SecurityProtocol = [Net.ServicePointManager]::SecurityProtocol -bor [Net.SecurityProtocolType]::Tls12
+          if (-not (Get-PackageProvider -Name NuGet -ListAvailable -ErrorAction SilentlyContinue)) {
+            Install-PackageProvider -Name NuGet -MinimumVersion 2.8.5.201 -Scope CurrentUser -Force | Out-Null
+          }
+          Install-Module -Name Pester -RequiredVersion $env:PESTER_VERSION -Scope CurrentUser -Force -SkipPublisherCheck
+          Get-Module -ListAvailable Pester | Select-Object Name, Version, ModuleBase | Format-Table -AutoSize | Out-String | Write-Host
+
+      - name: Kit Pester suite
+        continue-on-error: true
+        id: kit_pester
+        run: .\tests\ci\Invoke-CIPester.ps1 -TestPath .\tests\ESPTriage.Tests.ps1 -ResultsPath "$env:CI_OUT\kit-pester.xml" -MinimumTests 76
+
+      - name: Sanitizer Pester suite
+        continue-on-error: true
+        id: sanitizer_pester
+        run: .\tests\ci\Invoke-CIPester.ps1 -TestPath .\companion\esp-bundle-sanitizer\tests\Protect-ESPBundle.Tests.ps1 -ResultsPath "$env:CI_OUT\sanitizer-pester.xml" -MinimumTests 24
+
+      - name: Collector on this runner (Invoke-ESPTriage.ps1)
+        continue-on-error: true
+        id: collector
+        run: .\tests\ci\Test-CICollector.ps1 -OutputPath "$env:CI_OUT\collector"
+
+      - name: Analyzer on every fixture (Test-ESPFailurePatterns.ps1)
+        continue-on-error: true
+        id: fixtures
+        run: .\tests\ci\Test-CIFixtures.ps1 -OutputPath "$env:CI_OUT\fixtures"
+
+      - name: Upload results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ci-results-${{ matrix.shell }}
+          path: ci-out
+          retention-days: 7
+          if-no-files-found: warn
+
+      - name: Check all results
+        if: always()
+        run: |
+          $checks = [ordered]@{
+            'Kit Pester suite'        = '${{ steps.kit_pester.outcome }}'
+            'Sanitizer Pester suite'  = '${{ steps.sanitizer_pester.outcome }}'
+            'Collector on runner'     = '${{ steps.collector.outcome }}'
+            'Analyzer on fixtures'    = '${{ steps.fixtures.outcome }}'
+          }
+          $failed = @()
+          foreach ($k in $checks.Keys) {
+            Write-Host ('{0,-26} {1}' -f $k, $checks[$k])
+            if ($checks[$k] -ne 'success') { $failed += $k }
+          }
+          if ($failed.Count -gt 0) { Write-Host ('FAIL: ' + ($failed -join ', ')); exit 1 }
+          Write-Host 'PASS: all checks green'

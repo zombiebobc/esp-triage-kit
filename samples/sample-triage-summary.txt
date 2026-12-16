@@ -1,0 +1,35 @@
+ESP TRIAGE SUMMARY
+==================
+Tool:          esp-triage-kit 0.1.0 (patterns 2026.12.1, schema 1)
+Generated:     2026-12-02 17:33:08 -06:00
+Input:         08-multi-failure-esp
+Device:        PC-FIX08 | Virtual Machine | OS build 26100.4061
+Collected:     2026-11-30 14:45:10 -06:00
+Files scanned: 11 (0 skipped: binary, cab or oversize; 0 empty)
+Status:        ATTENTION / 3 KNOWN SIGNATURE(S) MATCHED (High: 2, Medium: 1, Low: 0)
+
+[1] ESP-003  High    Win32 detection rule failure (0x87d1041c)
+    Matched rules: ESP-003-R1   Evidence lines: 1
+    - IME-Logs/AppWorkload.log:11 @ 2026-11-30 14:04:56
+      [Win32App][ReportingManager] Application e3f5a7c9-1b2d-4e6f-8a0b-3c5d7e9f1a2b was not detected after installation completed successfully. EnforcementErrorCode: -2016345060 (0x87D1041C)
+    Likely fix:    Fix the detection rule: confirm the exact path, registry key (32-bit vs 64-bit view), MSI product code or version on a test device, then upload a new revision. Check that the installer is not user-context only.
+    Escalate when: The detection rule is verified on a test device and the app still reports 0x87d1041c.
+    Runbook:       docs/L1-DECISION-TREE.md#esp-003-win32-detection-rule-failure-0x87d1041c
+
+[2] ESP-006  High    Certificate Connector, SCEP or PKCS profile failure
+    Matched rules: ESP-006-R1   Evidence lines: 1
+    - events/DeviceManagement-Enterprise-Diagnostics-Provider-Admin.txt:5 @ 2026-11-30 14:03:11
+      Event 32 (Error): MDM ConfigurationManager: Command failure status. Configuration Source ID: ({5B7C9D1E-2F3A-4B5C-6D7E-8F9A0B1C2D3E}), Enrollment Name: (MDMDeviceWithAAD), Provider Name: (ClientCertificateInstall), Command Type: (Add: from Replace or Add), CSP URI: (./Device/Vendor/MSFT/ClientCertificateInstall/PFXCertInstall/ContosoUserAuth/PKCS), Result: (Unknown Win32 Error code: 0x80072efd).
+    Likely fix:    Check the Intune Certificate Connector status in the Intune admin center (Tenant administration, Connectors and tokens), restart or renew the connector on its server, confirm NDES / CA reachability, then retry enrollment.
+    Escalate when: The connector shows healthy but every device fails the same certificate profile, or the CA is managed by another team.
+    Runbook:       docs/L1-DECISION-TREE.md#esp-006-certificate-connector-scep-or-pkcs-profile-failure
+
+[3] ESP-005  Medium  Managed installer or IME app-tracking race
+    Matched rules: ESP-005-R1   Evidence lines: 1
+    - IME-Logs/AppWorkload.log:12 @ 2026-11-30 14:06:30
+      [Win32App][GRSManager] App with id: a1d0c3e5-58b2-4f1e-8c77-0e9f3b2a6d14 is not expired, will be skipped. Last attempt: 11/30/2026 8:05:12 PM UTC.
+    Likely fix:    Let the IME complete one full check-in (up to 60 minutes after the race), avoid enabling the managed installer policy in the same ESP as blocking apps, and keep the blocking app list short.
+    Escalate when: The same app stays skipped by GRS for more than 24 hours or 'Waiting for install status' persists across reboots.
+    Runbook:       docs/L1-DECISION-TREE.md#esp-005-managed-installer-or-ime-app-tracking-race
+
+This summary flags known signatures only. Confirm each finding with the runbook before changing policy.

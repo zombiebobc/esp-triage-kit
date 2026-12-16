@@ -1,0 +1,6 @@
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: CloudAssignedTenantDomain = northwindtraders.onmicrosoft.com (String)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: CloudAssignedTenantId = 3f2a9c1e-7b4d-4e6f-8a90-1c2d3e4f5a6b (String)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: DeploymentProfileName = Autopilot - User Driven - Standard (String)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: IsAutopilotDisabled = 0 (DWord)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: CloudAssignedOobeConfig = 1310 (DWord)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: CloudAssignedForcedEnrollment = 1 (DWord)

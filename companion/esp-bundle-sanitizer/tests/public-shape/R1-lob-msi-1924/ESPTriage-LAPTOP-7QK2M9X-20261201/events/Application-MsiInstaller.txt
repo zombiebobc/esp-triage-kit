@@ -1,0 +1,2 @@
+2026-11-30 14:01:01 | Information | 11707 | MsiInstaller | Product: Microsoft Intune Management Extension -- Installation completed successfully.
+2026-11-30 14:01:01 | Information | 1033 | MsiInstaller | Windows Installer installed the product. Product Name: Microsoft Intune Management Extension. Product Version: 1.93.104.0. Product Language: 1033. Manufacturer: Microsoft Corporation. Installation success or error status: 0.

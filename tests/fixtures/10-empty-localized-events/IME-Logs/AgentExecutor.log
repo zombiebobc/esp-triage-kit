@@ -1,0 +1,3 @@
+<![LOG[ExecutorLog AgentExecutor gets invoked]LOG]!><time="14:01:10.0074417" date="11-30-2026" component="AgentExecutor" context="" type="1" thread="7" file="">
+<![LOG[Powershell exit code is 0]LOG]!><time="14:01:13.0074417" date="11-30-2026" component="AgentExecutor" context="" type="1" thread="7" file="">
+<![LOG[Agent executor completed.]LOG]!><time="14:01:13.0074417" date="11-30-2026" component="AgentExecutor" context="" type="1" thread="7" file="">

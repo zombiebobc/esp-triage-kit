@@ -1,0 +1,4 @@
+2026-11-30 14:01:01 | Information | 11707 | MsiInstaller | Product: Microsoft Intune Management Extension -- Installation completed successfully.
+2026-11-30 14:01:01 | Information | 1033 | MsiInstaller | Windows Installer installed the product. Product Name: Microsoft Intune Management Extension. Product Version: 1.93.104.0. Product Language: 1033. Manufacturer: Microsoft Corporation. Installation success or error status: 0.
+2026-11-30 14:02:09 | Information | 1040 | MsiInstaller | Beginning a Windows Installer transaction: \\fs01.contoso.local\gpo-software\ContosoPrinterAgent.msi. Client Process Id: 1184.
+2026-11-30 14:02:13 | Error | 1033 | MsiInstaller | Windows Installer installed the product. Product Name: Contoso VPN Client. Product Version: 7.1.2. Product Language: 1033. Manufacturer: Contoso. Installation success or error status: 1618.

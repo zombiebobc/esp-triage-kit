@@ -1,0 +1,6 @@
+<![LOG[[Win32App][V3Processor] Processing 2 apps in Device ESP phase.]LOG]!><time="14:02:00.0074417" date="11-30-2026" component="AppWorkload" context="" type="1" thread="7" file="">
+<![LOG[[Win32App][ExecutionManager] Launching process for app with id: a1d0c3e5-58b2-4f1e-8c77-0e9f3b2a6d14 in system context.]LOG]!><time="14:02:12.0074417" date="11-30-2026" component="AppWorkload" context="" type="1" thread="7" file="">
+<![LOG[[Win32App][ExecutionManager] lpExitCode 1618]LOG]!><time="14:02:13.0074417" date="11-30-2026" component="AppWorkload" context="" type="3" thread="7" file="">
+<![LOG[[Win32App][ExecutionManager] Admin did NOT set mapping for lpExitCode: 1618 of app: a1d0c3e5-58b2-4f1e-8c77-0e9f3b2a6d14. Result: Failed, Retry: 3]LOG]!><time="14:02:13.0074417" date="11-30-2026" component="AppWorkload" context="" type="2" thread="7" file="">
+<![LOG[[Win32App][WinGetApp][WinGetAppDownloadAndInstallationExecutionHandler] Download for package 9WZDNCRFJ3PZ (Company Portal) failed with HRESULT 0x80244007.]LOG]!><time="14:06:20.0074417" date="11-30-2026" component="AppWorkload" context="" type="3" thread="7" file="">
+<![LOG[[Win32App][EspManager] Updating ESP tracked install status from InProgress to Error for application 9WZDNCRFJ3PZ.]LOG]!><time="14:06:21.0074417" date="11-30-2026" component="AppWorkload" context="" type="3" thread="7" file="">

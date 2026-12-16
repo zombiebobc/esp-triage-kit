@@ -1,0 +1,7 @@
+<![LOG[Agent starts. version = 1.93.104.0]LOG]!><time="14:01:02.0074417" date="11-30-2026" component="IntuneManagementExtension" context="" type="1" thread="7" file="">
+<![LOG[[Agent] SideCar plugin is starting...]LOG]!><time="14:01:02.0074417" date="11-30-2026" component="IntuneManagementExtension" context="" type="1" thread="7" file="">
+<![LOG[[Location Service] Resolving service address for SideCarGatewayService, device in Device ESP.]LOG]!><time="14:01:03.0074417" date="11-30-2026" component="IntuneManagementExtension" context="" type="1" thread="7" file="">
+<![LOG[[DeviceSetup] Device is in ESP device setup phase. Enrollment type: AADJ Autopilot user-driven.]LOG]!><time="14:01:05.0074417" date="11-30-2026" component="IntuneManagementExtension" context="" type="1" thread="7" file="">
+<![LOG[[PowerShell] Processing policy with id = 0f3c2b1a-9e8d-4c7b-a6f5-e4d3c2b1a090 for user = 00000000-0000-0000-0000-000000000000]LOG]!><time="14:01:09.0074417" date="11-30-2026" component="IntuneManagementExtension" context="" type="1" thread="7" file="">
+<![LOG[[PowerShell] User Id = 00000000-0000-0000-0000-000000000000, Policy id = 0f3c2b1a-9e8d-4c7b-a6f5-e4d3c2b1a090, policy result = Success]LOG]!><time="14:01:14.0074417" date="11-30-2026" component="IntuneManagementExtension" context="" type="1" thread="7" file="">
+<![LOG[[Agent] Policy check-in completed successfully.]LOG]!><time="14:01:15.0074417" date="11-30-2026" component="IntuneManagementExtension" context="" type="1" thread="7" file="">

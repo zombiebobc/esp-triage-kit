@@ -1,0 +1,6 @@
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: CloudAssignedTenantDomain = contoso.onmicrosoft.com (String)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: CloudAssignedTenantId = 00000000-1111-2222-3333-444444444444 (String)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: DeploymentProfileName = Autopilot - User Driven - Standard (String)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: IsAutopilotDisabled = 0 (DWord)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: CloudAssignedOobeConfig = 1310 (DWord)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: CloudAssignedForcedEnrollment = 1 (DWord)

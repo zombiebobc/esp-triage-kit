@@ -1,0 +1,6 @@
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: CloudAssignedTenantDomain = fabrikam.onmicrosoft.com (String)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: CloudAssignedTenantId = 7a1b2c3d-4e5f-4a6b-8c7d-9e0f1a2b3c4d (String)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: DeploymentProfileName = Autopilot - User Driven - Standard (String)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: IsAutopilotDisabled = 0 (DWord)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: CloudAssignedOobeConfig = 1310 (DWord)
+HKLM\SOFTWARE\Microsoft\Provisioning\Diagnostics\Autopilot :: CloudAssignedForcedEnrollment = 1 (DWord)

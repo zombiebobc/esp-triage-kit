@@ -1,0 +1,11 @@
+{
+  "computerName": "PC-FIX01",
+  "model": "Virtual Machine",
+  "manufacturer": "Microsoft Corporation",
+  "osBuild": "26100.4061",
+  "osCaption": "Microsoft Windows 11 Enterprise",
+  "collectedAt": "2026-11-30 14:45:10 -06:00",
+  "isElevated": true,
+  "psVersion": "5.1.26100.4061",
+  "anonymized": true
+}

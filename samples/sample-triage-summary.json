@@ -1,0 +1,105 @@
+{
+  "tool": "esp-triage-kit",
+  "toolVersion": "0.1.0",
+  "patternsVersion": "2026.12.1",
+  "schemaVersion": 1,
+  "generated": "2026-12-02 17:33:08 -06:00",
+  "input": "08-multi-failure-esp",
+  "status": "Attention",
+  "statusText": "ATTENTION / 3 KNOWN SIGNATURE(S) MATCHED (High: 2, Medium: 1, Low: 0)",
+  "counts": {
+    "total": 3,
+    "high": 2,
+    "medium": 1,
+    "low": 0
+  },
+  "filesScanned": 11,
+  "filesSkipped": 0,
+  "filesEmpty": 0,
+  "filesUnreadable": [],
+  "regexTimeouts": 0,
+  "evidenceSources": 9,
+  "device": {
+    "computerName": "PC-FIX08",
+    "model": "Virtual Machine",
+    "manufacturer": "Microsoft Corporation",
+    "osBuild": "26100.4061",
+    "osCaption": "Microsoft Windows 11 Enterprise",
+    "collectedAt": "2026-11-30 14:45:10 -06:00",
+    "isElevated": true,
+    "psVersion": "5.1.26100.4061",
+    "anonymized": true
+  },
+  "collectorNotes": [],
+  "findings": [
+    {
+      "id": "ESP-003",
+      "title": "Win32 detection rule failure (0x87d1041c)",
+      "severity": "High",
+      "category": "App detection",
+      "rulesMatched": [
+        "ESP-003-R1"
+      ],
+      "evidenceCount": 1,
+      "evidence": [
+        {
+          "ruleId": "ESP-003-R1",
+          "file": "IME-Logs/AppWorkload.log",
+          "lineNumber": 11,
+          "timestamp": "2026-11-30 14:04:56",
+          "component": "AppWorkload",
+          "text": "[Win32App][ReportingManager] Application e3f5a7c9-1b2d-4e6f-8a0b-3c5d7e9f1a2b was not detected after installation completed successfully. EnforcementErrorCode: -2016345060 (0x87D1041C)"
+        }
+      ],
+      "fixSummary": "Fix the detection rule: confirm the exact path, registry key (32-bit vs 64-bit view), MSI product code or version on a test device, then upload a new revision. Check that the installer is not user-context only.",
+      "escalateWhen": "The detection rule is verified on a test device and the app still reports 0x87d1041c.",
+      "docAnchor": "docs/L1-DECISION-TREE.md#esp-003-win32-detection-rule-failure-0x87d1041c"
+    },
+    {
+      "id": "ESP-006",
+      "title": "Certificate Connector, SCEP or PKCS profile failure",
+      "severity": "High",
+      "category": "Certificates",
+      "rulesMatched": [
+        "ESP-006-R1"
+      ],
+      "evidenceCount": 1,
+      "evidence": [
+        {
+          "ruleId": "ESP-006-R1",
+          "file": "events/DeviceManagement-Enterprise-Diagnostics-Provider-Admin.txt",
+          "lineNumber": 5,
+          "timestamp": "2026-11-30 14:03:11",
+          "component": "Microsoft-Windows-DeviceManagement-Enterprise-Diagnostics-Provider",
+          "text": "Event 32 (Error): MDM ConfigurationManager: Command failure status. Configuration Source ID: ({5B7C9D1E-2F3A-4B5C-6D7E-8F9A0B1C2D3E}), Enrollment Name: (MDMDeviceWithAAD), Provider Name: (ClientCertificateInstall), Command Type: (Add: from Replace or Add), CSP URI: (./Device/Vendor/MSFT/ClientCertificateInstall/PFXCertInstall/ContosoUserAuth/PKCS), Result: (Unknown Win32 Error code: 0x80072efd)."
+        }
+      ],
+      "fixSummary": "Check the Intune Certificate Connector status in the Intune admin center (Tenant administration, Connectors and tokens), restart or renew the connector on its server, confirm NDES / CA reachability, then retry enrollment.",
+      "escalateWhen": "The connector shows healthy but every device fails the same certificate profile, or the CA is managed by another team.",
+      "docAnchor": "docs/L1-DECISION-TREE.md#esp-006-certificate-connector-scep-or-pkcs-profile-failure"
+    },
+    {
+      "id": "ESP-005",
+      "title": "Managed installer or IME app-tracking race",
+      "severity": "Medium",
+      "category": "IME state",
+      "rulesMatched": [
+        "ESP-005-R1"
+      ],
+      "evidenceCount": 1,
+      "evidence": [
+        {
+          "ruleId": "ESP-005-R1",
+          "file": "IME-Logs/AppWorkload.log",
+          "lineNumber": 12,
+          "timestamp": "2026-11-30 14:06:30",
+          "component": "AppWorkload",
+          "text": "[Win32App][GRSManager] App with id: a1d0c3e5-58b2-4f1e-8c77-0e9f3b2a6d14 is not expired, will be skipped. Last attempt: 11/30/2026 8:05:12 PM UTC."
+        }
+      ],
+      "fixSummary": "Let the IME complete one full check-in (up to 60 minutes after the race), avoid enabling the managed installer policy in the same ESP as blocking apps, and keep the blocking app list short.",
+      "escalateWhen": "The same app stays skipped by GRS for more than 24 hours or 'Waiting for install status' persists across reboots.",
+      "docAnchor": "docs/L1-DECISION-TREE.md#esp-005-managed-installer-or-ime-app-tracking-race"
+    }
+  ]
+}

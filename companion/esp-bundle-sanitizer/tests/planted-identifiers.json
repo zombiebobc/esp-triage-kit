@@ -1,0 +1,52 @@
+{
+  "_comment": "Made-up identifiers planted in tests/public-shape. mustRemove must be absent from every sanitized file, path and zip entry. knownGap values are documented misses (free-text person names).",
+  "R1-lob-msi-1924": {
+    "mustRemove": [
+      "LAPTOP-7QK2M9X",
+      "PF3K9X2L",
+      "northwindtraders.onmicrosoft.com",
+      "3f2a9c1e-7b4d-4e6f-8a90-1c2d3e4f5a6b",
+      "5d6e7f80-91a2-4b3c-8d4e-5f60718293a4",
+      "alopez",
+      "NORTHWIND\\",
+      "S-1-5-21-2847362519-1652738490-3918274650-1107",
+      "52.184.163.12",
+      "10.42.17.88",
+      "3C-52-82-1A-9F-4B"
+    ],
+    "knownGap": [
+      "Alex Lopez"
+    ]
+  },
+  "R2-m365-timeout": {
+    "mustRemove": [
+      "NW-LT-004512",
+      "MJ0AB12C",
+      "northwindtraders.onmicrosoft.com",
+      "3f2a9c1e-7b4d-4e6f-8a90-1c2d3e4f5a6b",
+      "mchen",
+      "MorganChen",
+      "NORTHWIND\\",
+      "S-1-12-1-3141592653-2718281828-1618033988-1414213562",
+      "S-1-5-21-1122334455-2233445566-3344556677-1204",
+      "2001:db8:85a3::8a2e:370:7334",
+      "fe80::1c2d:3e4f:5a6b:7c8d",
+      "3C52821A9F4B",
+      "NorthwindCorp"
+    ],
+    "knownGap": []
+  },
+  "R3-managed-installer": {
+    "mustRemove": [
+      "PF3K9X2L",
+      "northwindtraders.onmicrosoft.com",
+      "3f2a9c1e-7b4d-4e6f-8a90-1c2d3e4f5a6b",
+      "dkim",
+      "NORTHWIND\\",
+      "S-1-5-21-1122334455-2233445566-3344556677-1204"
+    ],
+    "knownGap": [
+      "Dana Kim"
+    ]
+  }
+}

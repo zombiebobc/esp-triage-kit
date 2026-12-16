@@ -1,0 +1,72 @@
+{
+  "_comment": "Expected analyzer results for tests/fixtures. Derived from a pwsh 7.7.0 run on the kit at d381343 and matches the VM test checklist table. findings are compared in order.",
+  "fixtures": {
+    "01-lob-msi-in-esp": {
+      "status": "Attention",
+      "findings": [
+        "ESP-001"
+      ]
+    },
+    "02-gpo-msi-1618-company-portal": {
+      "status": "Attention",
+      "findings": [
+        "ESP-002"
+      ]
+    },
+    "03-win32-detection-0x87d1041c": {
+      "status": "Attention",
+      "findings": [
+        "ESP-003"
+      ]
+    },
+    "04-m365-apps-timeout": {
+      "status": "Attention",
+      "findings": [
+        "ESP-004"
+      ]
+    },
+    "05-managed-installer-race": {
+      "status": "Attention",
+      "findings": [
+        "ESP-005"
+      ]
+    },
+    "06-cert-connector-failure": {
+      "status": "Attention",
+      "findings": [
+        "ESP-006"
+      ]
+    },
+    "07-healthy-clean-esp": {
+      "status": "Healthy",
+      "findings": []
+    },
+    "08-multi-failure-esp": {
+      "status": "Attention",
+      "findings": [
+        "ESP-003",
+        "ESP-006",
+        "ESP-005"
+      ]
+    },
+    "09-corrupted-truncated-ime": {
+      "status": "Attention",
+      "findings": [
+        "ESP-003"
+      ]
+    },
+    "10-empty-localized-events": {
+      "status": "Attention",
+      "findings": [
+        "ESP-002"
+      ]
+    },
+    "11-multi-user-esp": {
+      "status": "Attention",
+      "findings": [
+        "ESP-001",
+        "ESP-004"
+      ]
+    }
+  }
+}

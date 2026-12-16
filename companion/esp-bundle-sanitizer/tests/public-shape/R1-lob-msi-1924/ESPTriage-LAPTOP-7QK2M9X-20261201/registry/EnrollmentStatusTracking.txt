@@ -1,0 +1,7 @@
+HKLM\SOFTWARE\Microsoft\Windows\Autopilot\EnrollmentStatusTracking\Device\Setup :: HasProvisioningCompleted = 1 (DWord)
+HKLM\SOFTWARE\Microsoft\Windows\Autopilot\EnrollmentStatusTracking\Device\Setup\Apps\PolicyProviders\Sidecar :: InstallationState = 3 (DWord)
+HKLM\SOFTWARE\Microsoft\Windows\Autopilot\EnrollmentStatusTracking\Device\Setup\Apps\Tracking\Sidecar\Win32App_4b9e2f1c-7d3a-4c61-9a0e-2f6b8d1c5e70_1 :: InstallationState = 3 (DWord)
+HKLM\SOFTWARE\Microsoft\Windows\Autopilot\EnrollmentStatusTracking\Device\Setup\Apps\Tracking\Sidecar\Win32App_a1d0c3e5-58b2-4f1e-8c77-0e9f3b2a6d14_1 :: InstallationState = 3 (DWord)
+HKLM\SOFTWARE\Microsoft\Windows\Autopilot\EnrollmentStatusTracking\Device\Setup\Apps\Tracking\Sidecar\Win32App_e3f5a7c9-1b2d-4e6f-8a0b-3c5d7e9f1a2b_1 :: InstallationState = 3 (DWord)
+HKLM\SOFTWARE\Microsoft\Windows\Autopilot\EnrollmentStatusTracking\ESPTrackingInfo\Diagnostics\ExpectedPolicies :: PolicyCount = 14 (DWord)
+HKLM\SOFTWARE\Microsoft\Windows\Autopilot\EnrollmentStatusTracking\ESPTrackingInfo\Diagnostics\ExpectedPolicies :: CompletedCount = 14 (DWord)

@@ -1,0 +1,23 @@
+# Triage output (never commit real device bundles)
+ESPTriage-*/
+ESPTriage-*.zip
+*.zip
+*.cab
+# Analyzer output written next to inputs (curated copies live in samples/ under other names)
+triage-summary.txt
+triage-summary.json
+# Pester / test output
+testResults.xml
+TestResults/
+coverage.xml
+# Temp
+tmp/
+temp/
+*.tmp
+# OS and editor junk
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp

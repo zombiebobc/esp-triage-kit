@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "patternsVersion": "2026.12.2",
+  "lastReviewed": "2026-12-06",
+  "description": "Known Enrollment Status Page (ESP) failure signatures seen repeatedly in 2025-2026 Autopilot deployments. Each pattern matches if any of its rules matches. Regexes are .NET, case-insensitive.",
+  "severityOrder": [ "High", "Medium", "Low" ],
+  "patterns": [
+    {
+      "id": "ESP-001",
+      "title": "LOB MSI app mixed into ESP",
+      "severity": "High",
+      "category": "App delivery",
+      "summary": "A line-of-business (LOB) MSI app is tracked by the ESP but never reported completion. LOB MSI installs run through the EnterpriseDesktopAppManagement CSP and can collide with Win32 apps installed by the Intune Management Extension (IME) in the same Device ESP.",
+      "docAnchor": "docs/L1-DECISION-TREE.md#esp-001-lob-msi-mixed-into-esp",
+      "fixSummary": "Repackage the LOB MSI as a Win32 app (.intunewin) and remove the LOB version from the blocking app list. Do not mix LOB MSI and Win32 apps in Device ESP.",
+      "escalateWhen": "The same MSI is already Win32 and still stalls, or the app owner cannot repackage it.",
+      "rules": [
+        {
+          "id": "ESP-001-R1",
+          "description": "LOB MSI product key in a non-final state (Status other than 70 Enforcement Completed). The IME agent MSI itself is excluded.",
+          "scope": "registryKey",
+          "files": [ "registry/*EnterpriseDesktopAppManagement*" ],
+          "keyRegex": "\\\\MSI\\\\\\{[0-9A-F-]{36}\\}$",
+          "regex": "^Status = (10|20|25|30|40|48|50|55|60) \\(",
+          "excludeRegex": "IntuneWindowsAgent",
+          "contextValues": [ "CurrentDownloadUrl", "LastError", "EnforcementStartTime" ]
+        },
+        {
+          "id": "ESP-001-R2",
+          "description": "MDM event showing an EnterpriseDesktopAppManagement (LOB MSI) job failing or timing out.",
+          "scope": "line",
+          "files": [ "events/*DeviceManagement-Enterprise-Diagnostics*" ],
+          "regex": "EnterpriseDesktopAppManagement.*(fail|timed? ?out|not completed|did not complete|exceeded the expected run time)",
+          "excludeRegex": "IntuneWindowsAgent"
+        }
+      ]
+    },
+    {
+      "id": "ESP-002",
+      "title": "MSI 1618 install collision or Company Portal 0x80244007",
+      "severity": "High",
+      "category": "App delivery",
+      "summary": "Windows Installer returned 1618 (another installation is already in progress), usually because a GPO, LOB or second MSI install overlapped an IME Win32 install, or the Store/Company Portal download failed with 0x80244007 / 0x8024401c and blocked the ESP.",
+      "docAnchor": "docs/L1-DECISION-TREE.md#esp-002-msi-1618-install-collision-or-company-portal-0x80244007",
+      "fixSummary": "Remove overlapping MSI installs from the ESP window (GPO software installs, LOB MSI, bootstrapper MSIs), make sure 1618 is still mapped to Retry in the Win32 app return codes (it is by default), and take Company Portal out of the blocking app list.",
+      "escalateWhen": "1618 persists with no other installer running, or Store downloads fail on every device in the same network.",
+      "rules": [
+        {
+          "id": "ESP-002-R1",
+          "description": "Windows Installer 1618 (ERROR_INSTALL_ALREADY_RUNNING).",
+          "scope": "line",
+          "files": [ "IME-Logs/*", "events/*" ],
+          "regex": "(lpExitCode\\s+1618\\b|exit ?code[:=\\s]+1618\\b|error status:\\s*1618\\b|\\b1618\\b.*(already|in progress)|ERROR_INSTALL_ALREADY_RUNNING|another installation is already in progress)"
+        },
+        {
+          "id": "ESP-002-R2",
+          "description": "Store or Company Portal download failure 0x80244007 / 0x8024401c.",
+          "scope": "line",
+          "files": [ "IME-Logs/*", "events/*" ],
+          "regex": "0x8024(4007|401c)\\b"
+        },
+        {
+          "id": "ESP-002-R3",
+          "description": "Locale-independent: MsiInstaller event whose status field is 1618, for non-English Windows where the message text is translated.",
+          "scope": "line",
+          "files": [ "events/*" ],
+          "regex": "\\|\\s*MsiInstaller\\s*\\|.*[:=]\\s*1618\\b"
+        }
+      ]
+    },
+    {
+      "id": "ESP-003",
+      "title": "Win32 detection rule failure (0x87d1041c)",
+      "severity": "High",
+      "category": "App detection",
+      "summary": "The Win32 app installer exited with success (0 or 3010), then the IME detection rule did not find the app, so Intune reports 0x87d1041c and the ESP marks the app as failed.",
+      "docAnchor": "docs/L1-DECISION-TREE.md#esp-003-win32-detection-rule-failure-0x87d1041c",
+      "fixSummary": "Fix the detection rule: confirm the exact path, registry key (32-bit vs 64-bit view), MSI product code or version on a test device, then upload a new revision. Check that the installer is not user-context only.",
+      "escalateWhen": "The detection rule is verified on a test device and the app still reports 0x87d1041c.",
+      "rules": [
+        {
+          "id": "ESP-003-R1",
+          "description": "Detection error code 0x87d1041c (decimal -2016345060) or the matching detection message.",
+          "scope": "line",
+          "files": [ "IME-Logs/*", "events/*" ],
+          "regex": "(0x87D1041C|-2016345060|not detected after installation completed successfully)"
+        }
+      ]
+    },
+    {
+      "id": "ESP-004",
+      "title": "Microsoft 365 Apps (Click-to-Run) timeout during ESP",
+      "severity": "High",
+      "category": "App delivery",
+      "summary": "Microsoft 365 Apps (Office CSP or a Click-to-Run Win32 package) did not finish before the ESP timeout, or failed with 0x81036502 while the ESP was waiting on it.",
+      "docAnchor": "docs/L1-DECISION-TREE.md#esp-004-microsoft-365-apps-click-to-run-timeout-during-esp",
+      "fixSummary": "Deploy Microsoft 365 Apps as a Win32 app with a local configuration XML (or remove it from the blocking list), raise the ESP timeout to at least 60 minutes, and check that the Office CDN is reachable from the build network.",
+      "escalateWhen": "Office installs fine outside ESP but always times out inside it, or Office CSP reports a 17xxx error on every device.",
+      "rules": [
+        {
+          "id": "ESP-004-R1",
+          "description": "Office CSP status key with an in-progress, timeout or failure code.",
+          "scope": "registryKey",
+          "files": [ "registry/*OfficeCSP*" ],
+          "keyRegex": "\\\\OfficeCSP\\\\",
+          "regex": "^Status = (997|1460|1603|1622|17000|17001|17002|17003|17004|17005|17006) \\(",
+          "contextValues": [ "ProductName", "LastError", "StartTime" ]
+        },
+        {
+          "id": "ESP-004-R2",
+          "description": "ESP tracking entry for Office in error state (InstallationState 4).",
+          "scope": "registryKey",
+          "files": [ "registry/*EnrollmentStatusTracking*" ],
+          "keyRegex": "(OfficeCSP|Office|M365)",
+          "regex": "^InstallationState = 4 \\("
+        },
+        {
+          "id": "ESP-004-R3",
+          "description": "0x81036502 reported together with Office / Microsoft 365 Apps, or an Office install timing out.",
+          "scope": "line",
+          "files": [ "IME-Logs/*", "events/*" ],
+          "regex": "((Office|M365|Microsoft 365|O365|ClickToRun|Click-to-Run).*(0x81036502|timed out|timeout exceeded|exceeded the timeout))|(0x81036502.*(Office|M365|Microsoft 365|O365|ClickToRun))"
+        }
+      ]
+    },
+    {
+      "id": "ESP-005",
+      "title": "Managed installer or IME app-tracking race",
+      "severity": "Medium",
+      "category": "IME state",
+      "summary": "The IME evaluated or retried Win32 apps before its own state was ready: the managed installer policy was not yet applied, apps were skipped by the Global Retry Schedule (GRS) backoff, or the portal shows 'Waiting for install status'. Often clears on its own, but can push the ESP past its timeout.",
+      "docAnchor": "docs/L1-DECISION-TREE.md#esp-005-managed-installer-or-ime-app-tracking-race",
+      "fixSummary": "Let the IME complete one full check-in (up to 60 minutes after the race), avoid enabling the managed installer policy in the same ESP as blocking apps, and keep the blocking app list short.",
+      "escalateWhen": "The same app stays skipped by GRS for more than 24 hours or 'Waiting for install status' persists across reboots.",
+      "rules": [
+        {
+          "id": "ESP-005-R1",
+          "description": "GRS backoff skipping an app.",
+          "scope": "line",
+          "files": [ "IME-Logs/*" ],
+          "regex": "\\[GRSManager\\].*(not expired|will be skipped|backoff)"
+        },
+        {
+          "id": "ESP-005-R2",
+          "description": "Managed installer policy not applied yet while apps are being evaluated.",
+          "scope": "line",
+          "files": [ "IME-Logs/*", "events/*" ],
+          "regex": "(did not find managed installer policy|InProgressPendingManagedInstaller|Pending Managed Installer enforcement|managed ?installer.*(opt-in is enabled, but the policy has not been set|not (yet )?(applied|enabled|active|configured)|is pending|race))"
+        },
+        {
+          "id": "ESP-005-R3",
+          "description": "App stuck in 'Waiting for install status'.",
+          "scope": "line",
+          "files": [ "IME-Logs/*", "events/*" ],
+          "regex": "waiting for install status"
+        }
+      ]
+    },
+    {
+      "id": "ESP-006",
+      "title": "Certificate Connector, SCEP or PKCS profile failure",
+      "severity": "High",
+      "category": "Certificates",
+      "summary": "A SCEP or PKCS certificate profile tracked by the Device ESP failed (often 0x80072ee2 timeout, 0x80072efd cannot connect, or 0x8018002b), usually because the Intune Certificate Connector, NDES or the CA is offline or the connector certificate expired.",
+      "docAnchor": "docs/L1-DECISION-TREE.md#esp-006-certificate-connector-scep-or-pkcs-profile-failure",
+      "fixSummary": "Check the Intune Certificate Connector status in the Intune admin center (Tenant administration, Connectors and tokens), restart or renew the connector on its server, confirm NDES / CA reachability, then retry enrollment.",
+      "escalateWhen": "The connector shows healthy but every device fails the same certificate profile, or the CA is managed by another team.",
+      "rules": [
+        {
+          "id": "ESP-006-R1",
+          "description": "Certificate CSP (ClientCertificateInstall / SCEP / PKCS) failure in the MDM event log.",
+          "scope": "line",
+          "files": [ "events/*", "IME-Logs/*" ],
+          "regex": "(ClientCertificateInstall|SCEP|PKCS|NDES|CertificateConnector|Certificate Connector).*(0x80072ee2|0x80072efd|0x8018002b|failed|failure)"
+        }
+      ]
+    }
+  ]
+}

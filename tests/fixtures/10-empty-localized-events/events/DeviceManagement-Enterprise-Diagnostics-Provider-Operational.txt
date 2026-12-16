@@ -1,0 +1,2 @@
+﻿2026-11-30 14:03:11 | Information | 39 | Microsoft-Windows-DeviceManagement-Enterprise-Diagnostics-Provider | MDM ConfigurationManager : la commande a été exécutée. Fournisseur : (ClientCertificateInstall), URI CSP : (./Device/Vendor/MSFT/ClientCertificateInstall/SCEP/ModelName_ContosoWiFi/Install/Enroll), Résultat : (L'opération a réussi.).
+2026-11-30 14:03:12 | Information | 2610 | Microsoft-Windows-DeviceManagement-Enterprise-Diagnostics-Provider | Zertifikat (SCEP) erfolgreich registriert. Ergebnis: (0x0).
