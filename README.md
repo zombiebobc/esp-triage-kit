@@ -165,7 +165,7 @@ The suite validates `patterns.json`, runs the analyzer against all 11 fixtures (
 
 ## Maintained pack (coming)
 
-A maintained edition with signatures re-tested every month against current IME and Windows builds, more patterns, and printable runbooks is planned. If that would be useful to you, comment or react on the waitlist discussion: [GITHUB_DISCUSSION_URL_PLACEHOLDER]
+A maintained edition with signatures re-tested every month against current IME and Windows builds, more patterns, and printable runbooks is planned. If that would be useful to you, comment or react on the waitlist discussion: https://github.com/zombiebobc/esp-triage-kit/discussions/1
 
 ## License
 

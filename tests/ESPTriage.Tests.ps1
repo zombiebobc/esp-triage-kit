@@ -520,9 +520,10 @@ Describe 'Repository hygiene' {
         }
     }
 
-    It 'README points the waitlist at the GitHub Discussion placeholder, not a hosted form' {
+    It 'README points the waitlist at the live GitHub Discussion, not a hosted form' {
         $readme = Get-Content -LiteralPath (Join-Path $Repo 'README.md') -Raw
-        $readme | Should -Match '\[GITHUB_DISCUSSION_URL_PLACEHOLDER\]'
+        $readme | Should -Match 'https://github\.com/zombiebobc/esp-triage-kit/discussions/1'
+        $readme | Should -Not -Match 'GITHUB_DISCUSSION_URL_PLACEHOLDER'
         $readme | Should -Not -Match 'WAITLIST_URL_PLACEHOLDER'
         $readme | Should -Not -Match 'FORM_ENDPOINT_PLACEHOLDER'
     }
